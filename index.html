@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c1820">
+  <title>Through the Canvas</title>
+  <meta name="description" content="A living 3D journey through Van Gogh’s bedroom, Hiroshige’s river and Monet’s garden. Take the camera and fold each world back into its painting.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./threshold.webp">
+  <link rel="preload" as="fetch" href="./arles/bedroom.glb" crossorigin>
+  <link rel="preload" as="image" href="./arles/source.jpg" crossorigin>
+  <script type="module" crossorigin src="./assets/index-BOftIHYY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DbGwmcRH.css">
+</head>
+<body>
+<main id="stage" aria-label="Through the Canvas">
+  <div id="poster" aria-hidden="true"></div>
+  <canvas id="scene" tabindex="0" aria-label="Interactive painting. Drag to orbit, scroll to move closer, or press H for controls."></canvas>
+  <div id="interface">
+    <header>
+      <div id="caption"><span id="artist">Vincent van Gogh</span><div><cite id="work">The Bedroom</cite><span id="year">1889</span></div></div>
+      <div class="tools">
+        <button id="sound" aria-label="Sound" title="Sound · M" aria-pressed="false"><svg viewBox="0 0 24 24"><g><path d="M3 9v6h4l5 4V5L7 9Z"/></g><g class="on"><path d="M15.8 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14"/></g><g class="off"><path d="m16 10 5 5m0-5-5 5"/></g></svg></button>
+        <button id="fullscreen" title="Full screen · F" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="on" d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></svg></button>
+        <button id="guide" aria-label="Guide and artwork credits" title="Guide and artwork credits · H" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5h1m-1-9v.7"/></svg></button>
+      </div>
+    </header>
+    <div class="foot">
+      <div id="hint" aria-hidden="true"></div>
+      <div id="rail" role="group" aria-label="Visit and explore">
+        <nav id="works" aria-label="Jump to an artwork">
+          <button data-work="arles" aria-pressed="true" title="The Bedroom · 1"><span>I</span>Arles</button>
+          <button data-work="edo" aria-pressed="false" title="Sudden Shower · 2"><span>II</span>Edo</button>
+          <button data-work="giverny" aria-pressed="false" title="The Japanese Footbridge · 3"><span>III</span>Giverny</button>
+        </nav>
+        <div id="morph" role="group" aria-label="From the original picture to 3D">
+          <button id="flat" title="See the original · C">Canvas</button>
+          <input type="range" id="reveal" min="0" max="1000" value="0" step="1" aria-label="2D Canvas to 3D World" aria-valuetext="Canvas">
+          <button id="depth" title="Explore the world · C">World</button>
+        </div>
+        <button id="tour" aria-pressed="true" title="Pause or resume the tour · Space"><svg viewBox="0 0 20 20"><path class="on" d="M5 3h3v14H5zm7 0h3v14h-3z"/><path class="off" d="M5 2.8 17 10 5 17.2Z"/></svg>Tour</button>
+      </div>
+    </div>
+    <p id="status" aria-live="polite"></p>
+  </div>
+  <div id="issue" hidden><p></p><button id="retry">Try again</button></div>
+  <noscript>This experience requires JavaScript and WebGL 2.</noscript>
+</main>
+<dialog id="about" aria-labelledby="heading">
+  <div class="paper">
+    <button id="dismiss" aria-label="Close guide" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <p class="eyebrow">Masterpiece Studio</p>
+    <h1 id="heading">Through the Canvas</h1>
+    <p class="intro">Follow a drop of rain from Arles to Edo and on to Giverny. Take the camera at any moment. Pull the slider back to Canvas to see each work as the artist made it.</p>
+    <dl>
+      <dt>Orbit</dt><dd>Drag or use the arrow keys. Tap a detail to look at it.</dd>
+      <dt>Move closer</dt><dd>Scroll, pinch or use W and S.</dd>
+      <dt>Canvas ↔ World</dt><dd>Use the slider or press C to return and back again.</dd>
+      <dt>Travel</dt><dd>Choose a place or press 1, 2 or 3. Space pauses or resumes the tour.</dd>
+      <dt>Sound</dt><dd>Press M or tap the speaker. Headphones bring out the rain.</dd>
+    </dl>
+    <h2>The original works</h2>
+    <ul>
+      <li><a href="https://www.artic.edu/artworks/28560/the-bedroom" target="_blank" rel="noopener">Vincent van Gogh, <i>The Bedroom</i> · 1889</a><small>Art Institute of Chicago, 1926.417 · <a href="https://commons.wikimedia.org/wiki/File:1926.417_-_The_Bedroom_Vincent_van_Gogh_1889.jpg" target="_blank" rel="noopener">Public domain image</a></small></li>
+      <li><a href="https://www.metmuseum.org/art/collection/search/55433" target="_blank" rel="noopener">Utagawa Hiroshige, <i>Sudden Shower over Shin-Ōhashi Bridge and Atake</i> · 1857</a><small>The Metropolitan Museum of Art, JP2522 · CC0</small></li>
+      <li><a href="https://www.nga.gov/artworks/74796-japanese-footbridge" target="_blank" rel="noopener">Claude Monet, <i>The Japanese Footbridge</i> · 1899</a><small>National Gallery of Art, Washington, 1992.9.1 · Public domain</small></li>
+    </ul>
+  </div>
+</dialog>
+</body>
+</html>
